@@ -1,23 +1,23 @@
-@import url(catalog.css);
-@import url(foot.css);
-@import url(form.css);
-@import url(header.css);
-@import url(responsive.css);
-@import url(svg.css);
-@import url(video.css);
-@import url(menu.css);
+/* Reset e variáveis globais */
+@import url(reset.css);
 @import url(root.css);
+
+/* Estilos dos componentes */
+@import url(header.css);
+@import url(menu.css);
+@import url(catalog.css);
+@import url(form.css);
+@import url(video.css);
+@import url(svg.css);
 @import url(login_cadastro.css);
+@import url(foot.css);
+
+/* Responsividade */
+@import url(responsive.css);
 
 /* ==================================================
    CONFIGURAÇÕES GERAIS
    ================================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
 html {
     scroll-behavior: smooth;

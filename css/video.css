@@ -34,6 +34,15 @@
 
 }
 
+/*
+    Os tamanhos de fonte utilizam a unidade rem,
+    pois ela considera o tamanho de fonte definido
+    no elemento raiz do documento.
+
+    Isso facilita a escalabilidade da tipografia
+    e contribui para a acessibilidade do projeto.
+*/
+
 
 /* ==================================================
    DESCRIÇÕES
