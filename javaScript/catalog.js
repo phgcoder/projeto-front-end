@@ -86,7 +86,7 @@ for (const card of cardsLivros) {
     )?.textContent.trim() ?? "";
 
     // Recupera o nome da categoria.
-    const categoria = categoriaElemento.querySelector(
+    const categoria = categoriaElemento?.querySelector(
         ".categoria-cabecalho h3"
     )?.textContent.trim() ?? "";
 
@@ -109,7 +109,10 @@ for (const card of cardsLivros) {
         imagem: imagem?.getAttribute("src") ?? "",
         textoAlternativo: imagem?.alt ?? "",
         avaliacao: avaliacao,
-        link: card.getAttribute("href")
+        link: card.getAttribute("href"),
+
+        // Guarda a referência ao card HTML original.
+        elemento: card
     };
 
     // Adiciona o objeto ao array.

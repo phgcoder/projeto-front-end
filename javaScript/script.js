@@ -1,6 +1,7 @@
 /* ==========================================================
    CENTRAL LIVRO
    Funcionalidade: Pesquisa de livros pelo título ou autor.
+   Os dados são obtidos do array criado em catalog.js.
 ========================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -15,12 +16,21 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    // Recupera os livros disponibilizados pelo catalog.js.
+    const livros = window.catalogoCentralLivro?.livros ?? [];
+
+    // Verifica se o catálogo foi carregado.
+    if (livros.length === 0) {
+        console.error("Não foi possível carregar os livros do catálogo.");
+        return;
+    }
+
     /*
        Normaliza o texto pesquisado.
 
        1. Converte letras para minúsculas.
-       2. Remove espaços desnecessários.
-       3. Remove acentos.
+       2. Remove acentos.
+       3. Remove espaços desnecessários.
     */
     function normalizarTexto(texto) {
 
@@ -32,55 +42,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    // Executa a pesquisa no catálogo.
+    // Executa a pesquisa utilizando os objetos do catálogo.
     function pesquisarLivros() {
 
         const pesquisa = normalizarTexto(campoBusca.value);
 
-        // Seleciona todas as categorias.
+        // Utiliza filter() para localizar os livros correspondentes.
+        const livrosEncontrados = livros.filter(function (livro) {
+            const titulo = normalizarTexto(livro.titulo);
+            const autor = normalizarTexto(livro.autor);
+            const categoria = normalizarTexto(livro.categoria);
+
+            return titulo.includes(pesquisa) ||
+                autor.includes(pesquisa) ||
+                categoria.includes(pesquisa);
+        });
+
+        // Esconde inicialmente todos os cards.
+        livros.forEach(function (livro) {
+            livro.elemento.hidden = true;
+        });
+
+        // Esconde inicialmente todas as categorias.
         const categorias = document.querySelectorAll(".categoria");
 
-        let livrosEncontrados = 0;
-
-        // Percorre cada categoria.
         categorias.forEach(function (categoria) {
+            categoria.hidden = true;
+        });
 
-            const livros = categoria.querySelectorAll(".livro-card");
+        // Mostra os livros encontrados e suas categorias.
+        livrosEncontrados.forEach(function (livro) {
 
-            let livrosNaCategoria = 0;
+            livro.elemento.hidden = false;
 
-            // Percorre os livros da categoria atual.
-            livros.forEach(function (livro) {
+            const categoria = livro.elemento.closest(".categoria");
 
-                const tituloElemento = livro.querySelector("h4");
-                const autorElemento = livro.querySelector(".livro-info p");
-
-                const titulo = tituloElemento
-                    ? normalizarTexto(tituloElemento.textContent)
-                    : "";
-
-                const autor = autorElemento
-                    ? normalizarTexto(autorElemento.textContent)
-                    : "";
-
-                // Verifica se o título ou autor corresponde à pesquisa.
-                const corresponde =
-                    pesquisa === "" ||
-                    titulo.includes(pesquisa) ||
-                    autor.includes(pesquisa);
-
-                // Mostra ou esconde o livro.
-                livro.hidden = !corresponde;
-
-                if (corresponde) {
-                    livrosEncontrados++;
-                    livrosNaCategoria++;
-                }
-
-            });
-
-            // Esconde categorias sem livros correspondentes.
-            categoria.hidden = livrosNaCategoria === 0;
+            if (categoria) {
+                categoria.hidden = false;
+            }
 
         });
 
@@ -89,7 +88,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             resultadoBusca.textContent = "";
 
-        } else if (livrosEncontrados === 0) {
+        } else if (livrosEncontrados.length === 0) {
 
             resultadoBusca.textContent =
                 "Nenhum livro encontrado. Tente outro título ou autor.";
@@ -97,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
         } else {
 
             resultadoBusca.textContent =
-                `${livrosEncontrados} livro(s) encontrado(s).`;
+                `${livrosEncontrados.length} livro(s) encontrado(s).`;
 
         }
 
