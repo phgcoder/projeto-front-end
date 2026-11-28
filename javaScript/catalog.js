@@ -18,6 +18,37 @@ nas funcionalidades interativas do catálogo.
 */
 
 // ================================================
+// FUNÇÃO DE CLASSIFICAÇÃO DOS GÊNEROS
+// ================================================
+
+function classificarGenero(categoria) {
+
+    switch (categoria) {
+
+        case "Fantasia":
+            return "Fantasia";
+
+        case "Romance":
+            return "Romance";
+
+        case "Ação e aventura":
+            return "Ação e aventura";
+
+        case "Suspense e terror":
+            return "Suspense e terror";
+
+        case "Tecnologia":
+            return "Tecnologia";
+
+        case "Literatura brasileira":
+            return "Literatura brasileira";
+
+        default:
+            return "Categoria não identificada";
+    }
+}
+
+// ================================================
 // 1. CRIAÇÃO DA LISTA DE LIVROS
 // ================================================
 
@@ -74,7 +105,7 @@ for (const card of cardsLivros) {
         id: id,
         titulo: titulo,
         autor: autor,
-        categoria: categoria,
+        categoria: classificarGenero(categoria),
         imagem: imagem?.getAttribute("src") ?? "",
         textoAlternativo: imagem?.alt ?? "",
         avaliacao: avaliacao,
@@ -86,7 +117,33 @@ for (const card of cardsLivros) {
 }
 
 // ================================================
-// 3. CONFERÊNCIA DOS DADOS
+// 3. CLASSIFICAÇÃO E CONTABILIZAÇÃO
+// ================================================
+
+// Agrupa os livros e contabiliza cada categoria.
+const resumoCategorias = livrosCatalogo.reduce(
+    (acumulador, livro) => {
+
+        const categoria = livro.categoria;
+
+        if (acumulador[categoria]) {
+
+            acumulador[categoria]++;
+
+        } else {
+
+            acumulador[categoria] = 1;
+
+        }
+
+        return acumulador;
+
+    },
+    {}
+);
+
+// ================================================
+// 4. CONFERÊNCIA DOS DADOS
 // ================================================
 
 console.log(
@@ -100,3 +157,35 @@ console.table(livrosCatalogo);
 window.catalogoCentralLivro = {
     livros: livrosCatalogo
 };
+
+// ================================================
+// 5. GERAÇÃO DO RESUMO DO CATÁLOGO
+// ================================================
+
+// Transforma as categorias em uma lista de objetos.
+const estatisticasCatalogo = Object.entries(
+    resumoCategorias
+).map(([categoria, quantidade]) => {
+
+    return {
+        genero: categoria,
+        quantidade: quantidade
+    };
+
+});
+
+// Disponibiliza também as estatísticas do catálogo.
+window.catalogoCentralLivro.estatisticas = estatisticasCatalogo;
+
+// ================================================
+// 6. EXIBIÇÃO DAS ESTATÍSTICAS
+// ================================================
+
+console.log("RESUMO DO CATÁLOGO");
+
+console.table(estatisticasCatalogo);
+
+console.log(
+    "Total de livros:",
+    livrosCatalogo.length
+);
