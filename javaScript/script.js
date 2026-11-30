@@ -19,6 +19,29 @@ document.addEventListener("DOMContentLoaded", function () {
     // Recupera os livros disponibilizados pelo catalog.js.
     const livros = window.catalogoCentralLivro?.livros ?? [];
 
+
+    // ================================================
+    // CRIAÇÃO DINÂMICA DO BOTÃO DE LIMPAR PESQUISA
+    // ================================================
+
+    // Cria um botão utilizando JavaScript.
+    const botaoLimpar = document.createElement("button");
+
+    // Define o tipo do botão para evitar o envio do formulário.
+    botaoLimpar.type = "button";
+
+    // Define o texto apresentado ao usuário.
+    botaoLimpar.textContent = "Limpar pesquisa";
+
+    // Define uma classe CSS para estilização posterior.
+    botaoLimpar.className = "botao-limpar-pesquisa";
+
+    // Esconde o botão inicialmente.
+    botaoLimpar.hidden = true;
+
+    // Insere o botão logo depois da mensagem de resultado.
+    resultadoBusca.insertAdjacentElement("afterend", botaoLimpar);
+
     // Verifica se o catálogo foi carregado.
     if (livros.length === 0) {
         console.error("Não foi possível carregar os livros do catálogo.");
@@ -58,10 +81,21 @@ document.addEventListener("DOMContentLoaded", function () {
                 categoria.includes(pesquisa);
         });
 
-        // Esconde inicialmente todos os cards.
-        livros.forEach(function (livro) {
+        // Esconde inicialmente todos os cards utilizando while.
+        let indiceLivro = 0;
+
+        while (indiceLivro < livros.length) {
+
+            // Recupera o livro da posição atual.
+            const livro = livros[indiceLivro];
+
+            // Esconde o card correspondente.
             livro.elemento.hidden = true;
-        });
+
+            // Avança para o próximo livro.
+            indiceLivro++;
+
+        }
 
         // Esconde inicialmente todas as categorias.
         const categorias = document.querySelectorAll(".categoria");
@@ -100,7 +134,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+        // Exibe o botão somente quando existe uma pesquisa.
+        botaoLimpar.hidden = pesquisa === "";
     }
+
+    // ================================================
+    // EVENTO DO BOTÃO DE LIMPAR PESQUISA
+    // ================================================
+
+    botaoLimpar.addEventListener("click", function () {
+
+        // Limpa o conteúdo do campo de pesquisa.
+        campoBusca.value = "";
+
+        // Executa novamente a pesquisa para restaurar o catálogo.
+        pesquisarLivros();
+
+        // Devolve o foco ao campo de pesquisa.
+        campoBusca.focus();
+
+    });
 
     // Pesquisa ao enviar o formulário.
     formularioBusca.addEventListener("submit", function (evento) {
