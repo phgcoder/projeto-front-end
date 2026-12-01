@@ -8,57 +8,67 @@ document.addEventListener("DOMContentLoaded", function () {
     // 1. SELEÇÃO DO LIVRO NO CATÁLOGO
     // ==================================================
 
-    const cardsLivros = document.querySelectorAll(".livro-card");
+    document.addEventListener("click", function (evento) {
 
-    cardsLivros.forEach(function (card) {
+        // Identifica o card que recebeu o clique.
+        const card = evento.target instanceof Element
+            ? evento.target.closest(".livro-card")
+            : null;
+        // Verifica se o clique aconteceu dentro de um card.
+        if (!card) {
+            return;
+        }
 
-        card.addEventListener("click", function () {
+        // Recupera as informações do livro.
+        const titulo = card.querySelector("h4")?.textContent.trim();
 
-            // Recupera as informações do livro
-            const titulo = card.querySelector("h4")?.textContent.trim();
+        const autor = card.querySelector(".livro-info p")?.textContent.trim();
 
-            const autor = card.querySelector(".livro-info p")?.textContent.trim();
+        const imagem = card.querySelector("img")?.getAttribute("src");
 
-            const imagem = card.querySelector("img")?.getAttribute("src");
+        // Recupera a categoria do livro.
+        const categoria = card
+            .closest(".categoria")
+            ?.querySelector("h3")?.textContent.trim();
 
-            // Recupera a categoria do livro
-            const categoria = card
-                .closest(".categoria")
-                ?.querySelector("h3")?.textContent.trim();
+        // Recupera o endereço do card.
+        const endereco = card.getAttribute("href");
 
-            // Recupera o endereço do card
-            const endereco = card.getAttribute("href");
+        // Extrai o identificador do livro da URL.
+        let identificador = "";
 
-            // Extrai o identificador do livro da URL
-            let identificador = "";
+        if (endereco) {
 
-            if (endereco) {
-                const url = new URL(endereco, window.location.href);
-                identificador = url.searchParams.get("livro") || "";
-            }
+            const url = new URL(endereco, window.location.href);
 
-            // Verifica se as informações foram encontradas
-            if (!titulo || !autor || !imagem || !categoria) {
-                console.error("Não foi possível recuperar os dados do livro.");
-                return;
-            }
+            identificador = url.searchParams.get("livro") || "";
 
-            // Organiza as informações em um objeto
-            const livroSelecionado = {
-                identificador: identificador,
-                titulo: titulo,
-                autor: autor,
-                imagem: imagem,
-                categoria: categoria
-            };
+        }
 
-            // Armazena os dados temporariamente
-            sessionStorage.setItem(
-                "livroSelecionado",
-                JSON.stringify(livroSelecionado)
-            );
+        // Verifica se as informações foram encontradas.
+        if (!titulo || !autor || !imagem || !categoria) {
 
-        });
+            console.error("Não foi possível recuperar os dados do livro.");
+
+            return;
+        }
+
+        // Organiza as informações em um objeto.
+        const livroSelecionado = {
+
+            identificador: identificador,
+            titulo: titulo,
+            autor: autor,
+            imagem: imagem,
+            categoria: categoria
+
+        };
+
+        // Armazena os dados temporariamente.
+        sessionStorage.setItem(
+            "livroSelecionado",
+            JSON.stringify(livroSelecionado)
+        );
 
     });
 
