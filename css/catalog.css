@@ -602,17 +602,48 @@
     font-weight: bold;
 }
 
+/* Campo de quantidade */
+
 .produto-quantidade input {
-    width: 75px;
-    padding: 10px;
+    width: 85px;
+    height: 42px;
+    padding: 8px;
 
     color: var(--cor-texto);
-    background-color: var(--cor-fundo-escuro);
+    background-color: var(--cor-card);
 
-    border: 1px solid var(--cor-borda);
-    border-radius: var(--raio-card);
+    border: 1px solid var(--cor-borda-clara);
+    border-radius: 8px;
 
+    font: inherit;
     font-size: 1rem;
+
+    cursor: pointer;
+
+    transition:
+        border-color var(--transicao-padrao),
+        background-color var(--transicao-padrao);
+}
+
+/* Destaque ao interagir com o campo */
+
+.produto-quantidade input:hover {
+    border-color: var(--cor-acento);
+}
+
+/* Destaque ao selecionar o campo */
+
+.produto-quantidade input:focus-visible {
+    outline: 2px solid var(--cor-acento-hover);
+    outline-offset: 3px;
+}
+
+/* Personalização das setas de quantidade no Chrome, Edge e Safari */
+
+.produto-quantidade input::-webkit-inner-spin-button,
+.produto-quantidade input::-webkit-outer-spin-button {
+    opacity: 1;
+    cursor: pointer;
 }
 
 /* Botão de compra */
@@ -713,4 +744,60 @@ a.livro-card {
 .livro-card[hidden],
 .categoria[hidden] {
     display: none !important;
+}
+
+/* ==================================================
+   ACESSO RÁPIDO AO CATÁLOGO
+   ================================================== */
+
+.atalhos-catalogo {
+    margin-top: 25px;
+}
+
+.atalhos-catalogo h3 {
+    color: var(--cor-acento);
+    margin-bottom: 10px;
+}
+
+.atalhos-catalogo > p {
+    margin-bottom: 15px;
+}
+
+.lista-atalhos-livros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+.botao-atalho-livro {
+    padding: 10px 14px;
+
+    border: 1px solid #5b4030;
+    border-radius: 8px;
+
+    background-color: #352219;
+    color: #ffffff;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transicao-padrao),
+        color var(--transicao-padrao),
+        transform var(--transicao-padrao);
+}
+
+.botao-atalho-livro:hover {
+    background-color: #493020;
+    color: #e6b96b;
+    transform: translateY(-2px);
+}
+
+.botao-atalho-livro:focus-visible {
+    outline: 3px solid var(--cor-acento-hover);
+    outline-offset: 3px;
 }

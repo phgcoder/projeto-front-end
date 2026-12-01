@@ -53,14 +53,31 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Organiza as informações em um objeto.
+        // Localiza o livro completo no catálogo.
+        const dadosCatalogo = window.catalogoCentralLivro?.livros ?? [];
+
+        const livroCompleto = dadosCatalogo.find(
+            livro => livro.id === identificador
+        );
+
+        // Verifica se o livro foi encontrado.
+        if (!livroCompleto) {
+
+            console.error("Livro não encontrado no catálogo.");
+
+            return;
+        }
+
+        // Organiza todas as informações do livro.
         const livroSelecionado = {
 
-            identificador: identificador,
-            titulo: titulo,
-            autor: autor,
-            imagem: imagem,
-            categoria: categoria
+            identificador: livroCompleto.id,
+            titulo: livroCompleto.titulo,
+            autor: livroCompleto.autor,
+            imagem: livroCompleto.imagem,
+            categoria: livroCompleto.categoria,
+            descricao: livroCompleto.descricao,
+            preco: livroCompleto.preco
 
         };
 
@@ -164,13 +181,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     imagemProduto.alt = "Capa do livro " + livro.titulo;
 
-    // Descrição demonstrativa
-    descricaoProduto.textContent =
-        "Descubra essa obra e aproveite a oportunidade de conhecer uma nova história na Central Livro.";
+    // Exibe a sinopse específica do livro selecionado.
+    descricaoProduto.textContent = livro.descricao;
 
-    // Preço demonstrativo
-    const preco = 49.90;
+    // Recupera o preço individual da obra.
+    const preco = livro.preco;
 
+    // Formata o preço no padrão monetário brasileiro.
     precoProduto.textContent = preco.toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL"
