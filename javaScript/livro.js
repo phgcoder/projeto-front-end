@@ -181,17 +181,34 @@ document.addEventListener("DOMContentLoaded", function () {
     // 4. SIMULAÇÃO DA COMPRA
     // ==================================================
 
-    botaoComprar.addEventListener("click", function () {
+    const campoQuantidade = document.querySelector("#quantidade-produto");
 
-        const campoQuantidade = document.querySelector("#quantidade-produto");
+    // Valida a quantidade quando o usuário altera o campo.
+    campoQuantidade.addEventListener("change", function () {
 
         const quantidade = Number(campoQuantidade.value);
 
-        // Valida a quantidade informada
-        if (
-            !Number.isInteger(quantidade) ||
-            quantidade < 1
-        ) {
+        if (!Number.isInteger(quantidade) || quantidade < 1) {
+
+            mensagemCompra.textContent =
+                "Informe uma quantidade inteira válida, igual ou superior a 1.";
+
+            campoQuantidade.focus();
+
+            return;
+        }
+
+        mensagemCompra.textContent = "";
+
+    });
+
+    // Simulação da compra.
+    botaoComprar.addEventListener("click", function () {
+
+        const quantidade = Number(campoQuantidade.value);
+
+        // Valida a quantidade antes de realizar a compra.
+        if (!Number.isInteger(quantidade) || quantidade < 1) {
 
             mensagemCompra.textContent =
                 "Informe uma quantidade válida.";
@@ -201,10 +218,10 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Calcula o valor total
+        // Calcula o valor total.
         const total = preco * quantidade;
 
-        // Exibe a confirmação da compra simulada
+        // Exibe a confirmação da compra simulada.
         mensagemCompra.textContent =
             "Compra simulada! " +
             quantidade +
