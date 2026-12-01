@@ -117,6 +117,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+        // Remove as classes anteriores antes de atualizar o resultado.
+        resultadoBusca.classList.remove(
+            "resultado-sucesso",
+            "resultado-vazio"
+        );
+
         // Atualiza a mensagem de resultado.
         if (pesquisa === "") {
 
@@ -127,12 +133,21 @@ document.addEventListener("DOMContentLoaded", function () {
             resultadoBusca.textContent =
                 "Nenhum livro encontrado. Tente outro título ou autor.";
 
+            // Aplica a classe quando nenhum livro é encontrado.
+            resultadoBusca.classList.add("resultado-vazio");
+
         } else {
 
             resultadoBusca.textContent =
                 `${livrosEncontrados.length} livro(s) encontrado(s).`;
 
+            // Aplica a classe quando existem resultados.
+            resultadoBusca.classList.add("resultado-sucesso");
+
         }
+
+        // Adiciona ou remove a classe conforme o estado da pesquisa.
+        formularioBusca.classList.toggle("pesquisa-ativa", pesquisa !== "");
 
         // Exibe o botão somente quando existe uma pesquisa.
         botaoLimpar.hidden = pesquisa === "";
