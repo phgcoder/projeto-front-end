@@ -274,7 +274,6 @@ A tabela abaixo relaciona os requisitos da entrega final aos arquivos e seções
 | Ausência de erros no Console | DevTools |
 | Ausência de erros 404 | DevTools — Network |
 
-> **Observação:** o mapa identifica os locais previstos de implementação. Antes da entrega, confira cada requisito no código atualizado e acrescente os números de linha ou nomes específicos das funções. Não considere atendido um item que ainda não tenha sido implementado ou testado.
 
 ## 👤 Autor
 
