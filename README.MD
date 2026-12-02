@@ -145,8 +145,6 @@ projeto-front-end/
 └── .gitignore
 ```
 
-> **Atenção:** a árvore acima precisa ser conferida depois da reorganização das pastas. O documento do professor exige os diretórios `js/` e `assets/images/`, em letras minúsculas. Portanto, os nomes atuais `javaScript/` e `assets/imagens/` devem ser ajustados, juntamente com os caminhos referenciados nos arquivos HTML, CSS e JavaScript.
-
 ## 🚀 Como executar
 
 ### 1. Clonar o repositório
